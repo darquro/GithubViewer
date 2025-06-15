@@ -1,6 +1,6 @@
-import SwiftUI
 import Home
 import Search
+import SwiftUI
 
 public struct RootView: View {
 

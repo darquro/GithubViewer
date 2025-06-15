@@ -1,7 +1,7 @@
 import UIKit
 
-public extension UIApplication {
-    func endEditing() {
+extension UIApplication {
+    public func endEditing() {
         sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 }

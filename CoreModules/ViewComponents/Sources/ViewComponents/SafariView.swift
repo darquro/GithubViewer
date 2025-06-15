@@ -1,5 +1,5 @@
-import SwiftUI
 import SafariServices
+import SwiftUI
 
 public struct SafariView: UIViewControllerRepresentable {
 
@@ -15,6 +15,7 @@ public struct SafariView: UIViewControllerRepresentable {
         SFSafariViewController(url: url)
     }
 
-    public func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {
+    public func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context)
+    {
     }
 }

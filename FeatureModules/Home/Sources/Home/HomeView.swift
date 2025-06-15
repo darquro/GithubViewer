@@ -1,5 +1,5 @@
-import SwiftUI
 import Combine
+import SwiftUI
 import ViewComponents
 import WebContent
 
@@ -16,16 +16,20 @@ public struct HomeView: View {
             ScrollView {
                 if viewModel.output.state == .initialzed {
                     Spacer()
-                } else if viewModel.output.state == .error {
+                }
+                else if viewModel.output.state == .error {
                     ErrorView()
-                } else {
+                }
+                else {
                     LazyVStack {
                         ForEach(viewModel.binding.items.indices, id: \.self) { index in
                             let item = viewModel.binding.items[index]
-                            NavigationLink(destination:
-                                            WebContentView(url: item.url)
-                                            .navigationBarTitle(item.title, displayMode: .inline),
-                                           isActive: $viewModel.binding.items[index].isNavigationPushing) {
+                            NavigationLink(
+                                destination:
+                                    WebContentView(url: item.url)
+                                    .navigationBarTitle(item.title, displayMode: .inline),
+                                isActive: $viewModel.binding.items[index].isNavigationPushing
+                            ) {
                                 BigCardView(item: viewModel.$binding.items[index])
                                     .onTapGesture(perform: {
                                         viewModel.input.onTappedCardView.send(index)
@@ -36,7 +40,7 @@ public struct HomeView: View {
                     .padding([.leading, .trailing], 8)
                 }
             }
-            .padding(.top, 1) // ScrollViewをpullするとカクつく事象のworkaround。ただしNavigationBarがScroll量に応じて小さくならない。
+            .padding(.top, 1)  // ScrollViewをpullするとカクつく事象のworkaround。ただしNavigationBarがScroll量に応じて小さくならない。
             .refreshable(onValueChanged: { refreshControl in
                 viewModel.input.onRefresh.send({
                     refreshControl.endRefreshing()
@@ -50,12 +54,14 @@ public struct HomeView: View {
                 }
             )
             .navigationBarTitle("Home")
-            .onLoad(perform: {                
+            .onLoad(perform: {
                 viewModel.input.onLoad.send()
             })
             .alert(isPresented: viewModel.$binding.isAlertShowing) {
-                Alert(title: Text("Error"),
-                      message: Text("Please retry."))
+                Alert(
+                    title: Text("Error"),
+                    message: Text("Please retry.")
+                )
             }
         }
     }
@@ -72,13 +78,15 @@ struct HomeView_Previews: PreviewProvider {
 
     static var dataFetchedViewModel: HomeViewModel {
         let binding = HomeViewModel.Binding()
-        let entity = CardViewEntity(imageURL: .init(string: "https://avatars.githubusercontent.com/u/10639145?s=200&v=4")!,
-                                    title: "swift",
-                                    subTitle: "apple",
-                                    language: "Swift",
-                                    star: 1000,
-                                    description: "The Swift Programming Language",
-                                    url: .init(string: "https://github.com/apple/swift")!)
+        let entity = CardViewEntity(
+            imageURL: .init(string: "https://avatars.githubusercontent.com/u/10639145?s=200&v=4")!,
+            title: "swift",
+            subTitle: "apple",
+            language: "Swift",
+            star: 1000,
+            description: "The Swift Programming Language",
+            url: .init(string: "https://github.com/apple/swift")!
+        )
 
         binding.items = [CardViewEntity](repeating: entity, count: 3)
         let output = HomeViewModel.Output()
@@ -86,6 +94,7 @@ struct HomeView_Previews: PreviewProvider {
 
         return HomeViewModel(
             binding: BindableObject<HomeViewModel.Binding>(binding),
-            output: output)
+            output: output
+        )
     }
 }

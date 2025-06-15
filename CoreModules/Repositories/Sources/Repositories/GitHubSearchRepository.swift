@@ -1,6 +1,6 @@
-import Foundation
-import Combine
 import APIClient
+import Combine
+import Foundation
 import GitHubAPIRequest
 
 public protocol GitHubSearchRepositoryProtocol {

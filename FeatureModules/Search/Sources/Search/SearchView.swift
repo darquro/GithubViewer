@@ -1,5 +1,5 @@
-import SwiftUI
 import Combine
+import SwiftUI
 import ViewComponents
 import WebContent
 
@@ -15,23 +15,30 @@ public struct SearchView: View {
     public var body: some View {
         NavigationView {
             VStack {
-                SearchTextField(keyword: viewModel.$binding.keyword,
-                                isEditing: $isKeywordEditing,
-                                onCommit: {
-                                    viewModel.input.onCommit.send()
-                                })
+                SearchTextField(
+                    keyword: viewModel.$binding.keyword,
+                    isEditing: $isKeywordEditing,
+                    onCommit: {
+                        viewModel.input.onCommit.send()
+                    }
+                )
                 if viewModel.output.state == .initialzed {
                     Spacer()
-                } else if viewModel.output.state == .error {
+                }
+                else if viewModel.output.state == .error {
                     ErrorView()
                     Spacer()
-                } else {
+                }
+                else {
                     ScrollView {
                         LazyVStack {
                             ForEach(viewModel.binding.items.indices, id: \.self) { index in
                                 let item = viewModel.binding.items[index]
                                 NavigationLink(
-                                    destination: WebContentView(url: item.url).navigationBarTitle(item.title, displayMode: .inline),
+                                    destination: WebContentView(url: item.url).navigationBarTitle(
+                                        item.title,
+                                        displayMode: .inline
+                                    ),
                                     isActive: viewModel.$binding.items[index].isNavigationPushing
                                 ) {
                                     SmallCardView(item: viewModel.$binding.items[index])
@@ -69,19 +76,22 @@ struct SearchView_Previews: PreviewProvider {
 
     static var dataFetchedViewModel: SearchViewModel {
         let binding = SearchViewModel.Binding()
-        let entity = CardViewEntity(imageURL: .init(string: "https://avatars.githubusercontent.com/u/10639145?s=200&v=4")!,
-                                    title: "swift",
-                                    subTitle: "apple",
-                                    language: "Swift",
-                                    star: 1000,
-                                    description: "The Swift Programming Language",
-                                    url: .init(string: "https://github.com/apple/swift")!)
+        let entity = CardViewEntity(
+            imageURL: .init(string: "https://avatars.githubusercontent.com/u/10639145?s=200&v=4")!,
+            title: "swift",
+            subTitle: "apple",
+            language: "Swift",
+            star: 1000,
+            description: "The Swift Programming Language",
+            url: .init(string: "https://github.com/apple/swift")!
+        )
 
         binding.items = [CardViewEntity](repeating: entity, count: 3)
         let output = SearchViewModel.Output()
         output.state = .dataFeched
         return SearchViewModel(
             binding: BindableObject<SearchViewModel.Binding>(binding),
-            output: output)
+            output: output
+        )
     }
 }

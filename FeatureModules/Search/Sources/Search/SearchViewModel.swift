@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 import ViewComponents
 
 public enum SearchViewModelState: String {
@@ -18,7 +18,7 @@ public final class SearchViewModel: ViewModelObject {
         @Published public var keyword: String = ""
         @Published public var isAlertShowing: Bool = false
         @Published public var items: [CardViewEntity] = []
-        
+
         public init() {}
     }
 
@@ -34,33 +34,38 @@ public final class SearchViewModel: ViewModelObject {
     private let usecase: SearchUseCaseProtocol
     private var cancellables = Set<AnyCancellable>()
 
-    public init(input: Input = Input(),
-                binding: BindableObject<Binding> = .init(.init()),
-                output: Output = Output(),
-                usecase: SearchUseCaseProtocol = SearchUseCase()) {
+    public init(
+        input: Input = Input(),
+        binding: BindableObject<Binding> = .init(.init()),
+        output: Output = Output(),
+        usecase: SearchUseCaseProtocol = SearchUseCase()
+    ) {
         self.input = input
         self._binding = binding
         self.output = output
         self.usecase = usecase
 
         input.onCommit
-            .handleEvents(receiveOutput: {  [weak self] value in
+            .handleEvents(receiveOutput: { [weak self] value in
                 self?.output.state = .dataLoading
             })
             .flatMap { _ in self.usecase.fetch(keyword: self.binding.keyword) }
             .print("onCommit")
-            .sink(receiveCompletion: { [weak self] completion in
-                switch completion {
-                case .finished:
-                    break
-                case .failure(_):
-                    self?.binding.isAlertShowing = true
-                    self?.output.state = .error
+            .sink(
+                receiveCompletion: { [weak self] completion in
+                    switch completion {
+                    case .finished:
+                        break
+                    case .failure(_):
+                        self?.binding.isAlertShowing = true
+                        self?.output.state = .error
+                    }
+                },
+                receiveValue: { [weak self] value in
+                    self?.binding.items = value
+                    self?.output.state = .dataFeched
                 }
-            }, receiveValue: { [weak self] value in
-                self?.binding.items = value
-                self?.output.state = .dataFeched
-            })
+            )
             .store(in: &cancellables)
     }
 }

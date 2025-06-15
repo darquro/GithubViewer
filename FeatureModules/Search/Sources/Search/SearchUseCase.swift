@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 import Repositories
 import ViewComponents
 
@@ -17,13 +17,15 @@ public final class SearchUseCase: SearchUseCaseProtocol {
         searchRepository.fetch(keyword: keyword)
             .map {
                 $0.items.map { item in
-                    CardViewEntity(imageURL: item.owner.avatarUrl,
-                                   title: item.name,
-                                   subTitle: item.owner.login,
-                                   language: item.language,
-                                   star: item.stargazersCount,
-                                   description: item.description,
-                                   url: item.htmlUrl)
+                    CardViewEntity(
+                        imageURL: item.owner.avatarUrl,
+                        title: item.name,
+                        subTitle: item.owner.login,
+                        language: item.language,
+                        star: item.stargazersCount,
+                        description: item.description,
+                        url: item.htmlUrl
+                    )
                 }
             }
             .mapError { $0 }

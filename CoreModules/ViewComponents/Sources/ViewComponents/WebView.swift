@@ -1,6 +1,6 @@
+import Combine
 import SwiftUI
 import WebKit
-import Combine
 
 public struct WebView: UIViewRepresentable {
     public typealias UIViewType = WKWebView

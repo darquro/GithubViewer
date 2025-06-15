@@ -1,5 +1,5 @@
-import SwiftUI
 import Root
+import SwiftUI
 
 @main
 struct Main: App {

@@ -1,11 +1,12 @@
-    import XCTest
-    @testable import WebContent
+import XCTest
 
-    final class WebContentTests: XCTestCase {
-        func testExample() {
-            // This is an example of a functional test case.
-            // Use XCTAssert and related functions to verify your tests produce the correct
-            // results.
-            XCTAssertEqual(WebContent().text, "Hello, World!")
-        }
+@testable import WebContent
+
+final class WebContentTests: XCTestCase {
+    func testExample() {
+        // This is an example of a functional test case.
+        // Use XCTAssert and related functions to verify your tests produce the correct
+        // results.
+        XCTAssertEqual(WebContent().text, "Hello, World!")
     }
+}

@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 import ViewComponents
 
 public enum HomeViewModelState: String {
@@ -38,10 +38,12 @@ public final class HomeViewModel: ViewModelObject {
     private let useCase: HomeUseCaseProtocol
     private var cancellables = Set<AnyCancellable>()
 
-    public init(input: Input = .init(),
-                binding: BindableObject<Binding> = .init(.init()),
-                output: Output = .init(),
-                useCase: HomeUseCaseProtocol = HomeUseCase()) {
+    public init(
+        input: Input = .init(),
+        binding: BindableObject<Binding> = .init(.init()),
+        output: Output = .init(),
+        useCase: HomeUseCaseProtocol = HomeUseCase()
+    ) {
         self.input = input
         self._binding = binding
         self.output = output
@@ -72,21 +74,24 @@ public final class HomeViewModel: ViewModelObject {
     private func fetch(completion action: (() -> Void)?) {
         output.state = .dataLoading
         useCase.fetch()
-            .delay(for: 2, scheduler: DispatchQueue.main) // delayをかけて、画面の反映が早すぎないようにする
-            .sink(receiveCompletion: { [weak self] completion in
-                switch completion {
-                case .finished:
-                    break
-                case .failure(_):
-                    self?.binding.isAlertShowing = true
-                    self?.output.state = .error
+            .delay(for: 2, scheduler: DispatchQueue.main)  // delayをかけて、画面の反映が早すぎないようにする
+            .sink(
+                receiveCompletion: { [weak self] completion in
+                    switch completion {
+                    case .finished:
+                        break
+                    case .failure(_):
+                        self?.binding.isAlertShowing = true
+                        self?.output.state = .error
+                        action?()
+                    }
+                },
+                receiveValue: { [weak self] value in
+                    self?.binding.items = value
+                    self?.output.state = .dataFeched
                     action?()
                 }
-            }, receiveValue: { [weak self] value in
-                self?.binding.items = value
-                self?.output.state = .dataFeched
-                action?()
-            })
+            )
             .store(in: &cancellables)
     }
 }

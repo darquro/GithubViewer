@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 
 public protocol APIRequest {
     associatedtype Response: Decodable
@@ -15,10 +15,10 @@ public enum APIError: Error {
     case parseError(Error)
 }
 
-public extension APIRequest {
+extension APIRequest {
 
     /// Default Decoder
-    var decoder: JSONDecoder {
+    public var decoder: JSONDecoder {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         return decoder
@@ -26,9 +26,10 @@ public extension APIRequest {
 
     /// API Request
     /// - Returns: Publisher
-    func request() -> AnyPublisher<Response, APIError> {
+    public func request() -> AnyPublisher<Response, APIError> {
         guard let url = URL(string: path, relativeTo: baseURL),
-              var urlComponents = URLComponents(url: url, resolvingAgainstBaseURL: true) else {
+            var urlComponents = URLComponents(url: url, resolvingAgainstBaseURL: true)
+        else {
             return Fail(error: APIError.invalidURL).eraseToAnyPublisher()
         }
 
@@ -42,7 +43,7 @@ public extension APIRequest {
         request.addValue("application/json", forHTTPHeaderField: "Accept")
 
         return URLSession.shared.dataTaskPublisher(for: request)
-            .print( "API request:\(url.absoluteURL)" )
+            .print("API request:\(url.absoluteURL)")
             .map { data, urlResponse in data }
             .mapError { _ in APIError.responseError }
             .decode(type: Response.self, decoder: decoder)

@@ -1,5 +1,5 @@
-import SwiftUI
 import NukeUI
+import SwiftUI
 
 public struct SmallCardView: View {
 
@@ -51,13 +51,15 @@ public struct SmallCardView: View {
 
 struct SmallCardView_Previews: PreviewProvider {
 
-    @State static var item: CardViewEntity = .init(imageURL: .init(string: "https://avatars.githubusercontent.com/u/10639145?s=200&v=4")!,
-                                                   title: "swift",
-                                                   subTitle: "apple",
-                                                   language: "Swift",
-                                                   star: 1000,
-                                                   description: "The Swift Programming Language",
-                                                   url: .init(string: "https://github.com/apple/swift")!)
+    @State static var item: CardViewEntity = .init(
+        imageURL: .init(string: "https://avatars.githubusercontent.com/u/10639145?s=200&v=4")!,
+        title: "swift",
+        subTitle: "apple",
+        language: "Swift",
+        star: 1000,
+        description: "The Swift Programming Language",
+        url: .init(string: "https://github.com/apple/swift")!
+    )
 
     static var previews: some View {
         Group {

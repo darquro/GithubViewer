@@ -12,7 +12,8 @@ let package = Package(
         // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
             name: "GitHubAPIRequest",
-            targets: ["GitHubAPIRequest"]),
+            targets: ["GitHubAPIRequest"]
+        )
     ],
     dependencies: [
         // Dependencies declare other packages that this package depends on.
@@ -26,9 +27,11 @@ let package = Package(
             name: "GitHubAPIRequest",
             dependencies: [
                 "APIClient"
-            ]),
+            ]
+        ),
         .testTarget(
             name: "GitHubAPIRequestTests",
-            dependencies: ["GitHubAPIRequest"]),
+            dependencies: ["GitHubAPIRequest"]
+        ),
     ]
 )

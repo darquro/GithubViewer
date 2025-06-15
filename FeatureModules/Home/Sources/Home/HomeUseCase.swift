@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 import Repositories
 import ViewComponents
 
@@ -17,13 +17,15 @@ public final class HomeUseCase: HomeUseCaseProtocol {
         searchRepository.fetchSwiftTopicRepos()
             .map { response in
                 response.items.map {
-                    CardViewEntity(imageURL: $0.owner.avatarUrl,
-                                   title: $0.name,
-                                   subTitle: $0.owner.login,
-                                   language: $0.language,
-                                   star: $0.stargazersCount,
-                                   description: $0.description,
-                                   url: $0.htmlUrl)
+                    CardViewEntity(
+                        imageURL: $0.owner.avatarUrl,
+                        title: $0.name,
+                        subTitle: $0.owner.login,
+                        language: $0.language,
+                        star: $0.stargazersCount,
+                        description: $0.description,
+                        url: $0.htmlUrl
+                    )
                 }
             }
             .mapError { $0 }

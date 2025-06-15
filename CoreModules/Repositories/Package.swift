@@ -6,13 +6,14 @@ import PackageDescription
 let package = Package(
     name: "Repositories",
     platforms: [
-        .iOS(.v13),
+        .iOS(.v13)
     ],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
             name: "Repositories",
-            targets: ["Repositories"]),
+            targets: ["Repositories"]
+        )
     ],
     dependencies: [
         // Dependencies declare other packages that this package depends on.
@@ -28,9 +29,11 @@ let package = Package(
             dependencies: [
                 "APIClient",
                 "GitHubAPIRequest",
-            ]),
+            ]
+        ),
         .testTarget(
             name: "RepositoriesTests",
-            dependencies: ["Repositories"]),
+            dependencies: ["Repositories"]
+        ),
     ]
 )

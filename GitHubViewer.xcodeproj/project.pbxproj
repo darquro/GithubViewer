@@ -175,6 +175,7 @@
 				5F22DC5B27255DEC00BA5DE8 /* Sources */,
 				5F22DC5C27255DEC00BA5DE8 /* Frameworks */,
 				5F22DC5D27255DEC00BA5DE8 /* Resources */,
+				AFDF923B2DFE9C8E0046912B /* Run Swift Format */,
 			);
 			buildRules = (
 			);
@@ -244,6 +245,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AFDF923B2DFE9C8E0046912B /* Run Swift Format */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Swift Format";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/format.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		5F1226A6272D3550002BDA38 /* Sources */ = {

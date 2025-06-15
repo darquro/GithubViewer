@@ -1,5 +1,5 @@
-import SwiftUI
 import Combine
+import SwiftUI
 import ViewComponents
 
 public struct WebContentView: View {
@@ -41,7 +41,7 @@ public struct WebContentView: View {
                 .disabled(!viewModel.binding.canGoForward)
                 Spacer()
                 Button(action: {
-                    webView.reload()                    
+                    webView.reload()
                 }) {
                     Image(systemName: "arrow.clockwise")
                 }

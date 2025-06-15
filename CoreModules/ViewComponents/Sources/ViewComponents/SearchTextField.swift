@@ -1,5 +1,5 @@
-import UIKit
 import SwiftUI
+import UIKit
 
 public struct SearchTextField: View {
 
@@ -7,9 +7,11 @@ public struct SearchTextField: View {
     @Binding var isEditing: Bool
     var onCommit: (() -> Void)? = nil
 
-    public init(keyword: Binding<String>,
-                isEditing: Binding<Bool>,
-                onCommit: (() -> Void)? = nil) {
+    public init(
+        keyword: Binding<String>,
+        isEditing: Binding<Bool>,
+        onCommit: (() -> Void)? = nil
+    ) {
         self._keyword = keyword
         self._isEditing = isEditing
         self.onCommit = onCommit
@@ -17,25 +19,28 @@ public struct SearchTextField: View {
 
     public var body: some View {
         HStack {
-            TextField("keyword",
-                      text: $keyword,
-                      onEditingChanged: { changed in
-                        isEditing = changed
-                      }, onCommit: {
-                        onCommit?()
-                      })
-                .padding(.vertical, 8)
-                .padding(.horizontal, 32)
-                .background(Color(.systemGray6))
-                .cornerRadius(8)
-                .overlay(
-                    HStack {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundColor(.gray)
-                            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-                            .padding(.leading, 8)
-                    }
-                )
+            TextField(
+                "keyword",
+                text: $keyword,
+                onEditingChanged: { changed in
+                    isEditing = changed
+                },
+                onCommit: {
+                    onCommit?()
+                }
+            )
+            .padding(.vertical, 8)
+            .padding(.horizontal, 32)
+            .background(Color(.systemGray6))
+            .cornerRadius(8)
+            .overlay(
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(.gray)
+                        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, 8)
+                }
+            )
             if isEditing {
                 Button("Cancel") {
                     keyword = ""
@@ -68,4 +73,3 @@ struct SearchTextFieldModifier_Preview: PreviewProvider {
         .previewLayout(.fixed(width: 400, height: 200))
     }
 }
-

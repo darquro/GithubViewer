@@ -2,10 +2,10 @@
 //  https://github.com/Geri-Borbas/iOS.Blog.SwiftUI_Pull_to_Refresh/
 //
 
-import Foundation
-import UIKit
-import SwiftUI
 import Combine
+import Foundation
+import SwiftUI
+import UIKit
 
 public final class RefreshControl: ObservableObject {
 
@@ -29,16 +29,18 @@ public final class RefreshControl: ObservableObject {
     }
 }
 
-public extension UIRefreshControl {
+extension UIRefreshControl {
 
     /// Convinience method to assign target action inline.
-    func withTarget(_ target: Any?, action: Selector, for controlEvents: UIControl.Event) -> UIRefreshControl {
+    public func withTarget(_ target: Any?, action: Selector, for controlEvents: UIControl.Event)
+        -> UIRefreshControl
+    {
         self.addTarget(target, action: action, for: controlEvents)
         return self
     }
 
     /// Convinience method to match refresh control for UI testing.
-    func testable(as id: String) -> UIRefreshControl {
+    public func testable(as id: String) -> UIRefreshControl {
         self.isAccessibilityElement = true
         self.accessibilityIdentifier = id
         return self
@@ -73,9 +75,11 @@ public struct RefreshControlModifier: ViewModifier {
     }
 }
 
-public extension View {
+extension View {
 
-    func refreshable(onValueChanged: @escaping (_ refreshControl: UIRefreshControl) -> Void) -> some View {
+    public func refreshable(onValueChanged: @escaping (_ refreshControl: UIRefreshControl) -> Void)
+        -> some View
+    {
         self.modifier(RefreshControlModifier(onValueChanged: onValueChanged))
     }
 }
@@ -91,10 +95,14 @@ struct ScrollViewMatcher: UIViewControllerRepresentable {
     }
 
     func makeUIViewController(context: Context) -> ScrollViewMatcherViewController {
-        ScrollViewMatcherViewController(onResolve: onMatch, geometryReaderFrame: geometryReaderFrame)
+        ScrollViewMatcherViewController(
+            onResolve: onMatch,
+            geometryReaderFrame: geometryReaderFrame
+        )
     }
 
-    func updateUIViewController(_ viewController: ScrollViewMatcherViewController, context: Context) {
+    func updateUIViewController(_ viewController: ScrollViewMatcherViewController, context: Context)
+    {
         viewController.geometryReaderFrame = geometryReaderFrame
     }
 }
@@ -105,7 +113,8 @@ class ScrollViewMatcherViewController: UIViewController {
     private var scrollView: UIScrollView? {
         didSet {
             if oldValue != scrollView,
-               let scrollView = scrollView {
+                let scrollView = scrollView
+            {
                 onMatch(scrollView)
             }
         }
@@ -117,7 +126,11 @@ class ScrollViewMatcherViewController: UIViewController {
         }
     }
 
-    init(onResolve: @escaping (UIScrollView) -> Void, geometryReaderFrame: CGRect, debug: Bool = false) {
+    init(
+        onResolve: @escaping (UIScrollView) -> Void,
+        geometryReaderFrame: CGRect,
+        debug: Bool = false
+    ) {
         self.onMatch = onResolve
         self.geometryReaderFrame = geometryReaderFrame
         super.init(nibName: nil, bundle: nil)
@@ -148,11 +161,13 @@ class ScrollViewMatcherViewController: UIViewController {
 
                 // Return first match if only a single scroll view is found in the hierarchy.
                 if scrollViewsInHierarchy.count == 1,
-                   let firstScrollViewInHierarchy = scrollViewsInHierarchy.first {
+                    let firstScrollViewInHierarchy = scrollViewsInHierarchy.first
+                {
                     self.scrollView = firstScrollViewInHierarchy
 
-                // Filter by frame origins if multiple matches found.
-                } else {
+                    // Filter by frame origins if multiple matches found.
+                }
+                else {
                     if let firstMatchingFrameOrigin = scrollViewsInHierarchy.filter({
                         $0.globalFrame.origin.close(to: geometryReaderFrame.origin)
                     }).first {
@@ -169,10 +184,10 @@ class ScrollViewMatcherViewController: UIViewController {
     }
 }
 
-fileprivate extension CGPoint {
+extension CGPoint {
 
     /// Returns `true` if this point is close the other point (considering a ~1 pt tolerance).
-    func close(to point: CGPoint) -> Bool {
+    fileprivate func close(to point: CGPoint) -> Bool {
         let inset = CGFloat(1)
         let rect = CGRect(x: x - inset, y: y - inset, width: inset * 2, height: inset * 2)
         return rect.contains(point)
@@ -195,7 +210,8 @@ extension UIView {
     var globalFrame: CGRect {
         if let window = window {
             return convert(bounds, to: window.screen.coordinateSpace)
-        } else {
+        }
+        else {
             return .zero
         }
     }
@@ -222,7 +238,8 @@ extension UIView {
     ) {
         if let matchingView = self.superview as? ViewType {
             onViewFound(matchingView)
-        } else {
+        }
+        else {
             superview?.searchViewAnchestorsFor(onViewFound)
         }
     }

@@ -1,5 +1,5 @@
-import Foundation
 import APIClient
+import Foundation
 
 /// GitHub Search API Request
 /// Sample URL: https://api.github.com/search/repositories\?q=topic:ios+language:swift+stars:\>\=1000\&sort\=stars\&order\=desc
@@ -11,7 +11,7 @@ public struct GitHubSearchAPIRequest: GitHubAPIRequest {
     public var queryItems: [URLQueryItem]? {
         var items = [URLQueryItem]([
             .init(name: "sort", value: "stars"),
-            .init(name: "order", value: "desc")
+            .init(name: "order", value: "desc"),
         ])
 
         var params: [String] = []
@@ -33,7 +33,8 @@ public struct GitHubSearchAPIRequest: GitHubAPIRequest {
         var q = ""
         if let keyword = keyword, !keyword.isEmpty {
             q = "\(keyword)+\(joinedParams)"
-        } else {
+        }
+        else {
             q = joinedParams
         }
 
@@ -47,10 +48,12 @@ public struct GitHubSearchAPIRequest: GitHubAPIRequest {
     let hasStars: Int?
     let topic: String?
 
-    public init(keyword: String? = nil,
-                language: String? = nil,
-                hasStars: Int? = nil,
-                topic: String? = nil) {
+    public init(
+        keyword: String? = nil,
+        language: String? = nil,
+        hasStars: Int? = nil,
+        topic: String? = nil
+    ) {
         self.language = language
         self.keyword = (keyword?.isEmpty ?? true) ? "" : keyword
         self.hasStars = hasStars

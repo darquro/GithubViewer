@@ -15,13 +15,15 @@ public struct CardViewEntity: Identifiable {
     // MARK: User Action
     public var isNavigationPushing: Bool = false
 
-    public init(imageURL: URL,
-                title: String,
-                subTitle: String,
-                language: String?,
-                star: Int,
-                description: String?,
-                url: URL) {
+    public init(
+        imageURL: URL,
+        title: String,
+        subTitle: String,
+        language: String?,
+        star: Int,
+        description: String?,
+        url: URL
+    ) {
         self.imageURL = imageURL
         self.title = title
         self.subTitle = subTitle

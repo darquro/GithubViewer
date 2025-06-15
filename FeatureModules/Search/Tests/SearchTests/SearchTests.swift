@@ -1,11 +1,12 @@
-    import XCTest
-    @testable import Search
+import XCTest
 
-    final class SearchTests: XCTestCase {
-        func testExample() {
-            // This is an example of a functional test case.
-            // Use XCTAssert and related functions to verify your tests produce the correct
-            // results.
-            XCTAssertEqual(Search().text, "Hello, World!")
-        }
+@testable import Search
+
+final class SearchTests: XCTestCase {
+    func testExample() {
+        // This is an example of a functional test case.
+        // Use XCTAssert and related functions to verify your tests produce the correct
+        // results.
+        XCTAssertEqual(Search().text, "Hello, World!")
     }
+}

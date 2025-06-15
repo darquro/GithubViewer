@@ -1,7 +1,7 @@
-import Foundation
 import Combine
-import WebKit
+import Foundation
 import ViewComponents
+import WebKit
 
 public final class WebContentViewModel: NSObject, ViewModelObject {
 
@@ -27,9 +27,11 @@ public final class WebContentViewModel: NSObject, ViewModelObject {
     }
     private var cancellables = Set<AnyCancellable>()
 
-    init(input: Input = Input(),
-         binding: Binding = Binding(),
-         output: Output = Output()) {
+    init(
+        input: Input = Input(),
+        binding: Binding = Binding(),
+        output: Output = Output()
+    ) {
         self.input = input
         self.binding = binding
         self.output = output
@@ -69,7 +71,11 @@ extension WebContentViewModel: WKNavigationDelegate {
         output.loadCompleted = true
     }
 
-    public func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+    public func webView(
+        _ webView: WKWebView,
+        didFail navigation: WKNavigation!,
+        withError error: Error
+    ) {
         output.loadCompleted = true
     }
 }

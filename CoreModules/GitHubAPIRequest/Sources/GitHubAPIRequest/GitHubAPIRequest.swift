@@ -1,9 +1,9 @@
-import Foundation
 import APIClient
+import Foundation
 
 public protocol GitHubAPIRequest: APIRequest {
 }
 
-public extension GitHubAPIRequest {
-    var baseURL: URL { URL(string: "https://api.github.com")! }
+extension GitHubAPIRequest {
+    public var baseURL: URL { URL(string: "https://api.github.com")! }
 }
