@@ -249,6 +249,7 @@
 /* Begin PBXShellScriptBuildPhase section */
 		AFDF923B2DFE9C8E0046912B /* Run Swift Format */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
