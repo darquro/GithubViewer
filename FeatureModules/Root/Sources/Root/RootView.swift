@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import Home
 import Search
 import SwiftUI
@@ -11,11 +12,16 @@ public struct RootView: View {
 
     public var body: some View {
         TabView {
-            HomeView(viewModel: homeViewModel)
-                .tabItem {
-                    Image(systemName: "house")
-                    Text("Home")
+            //            HomeView(viewModel: homeViewModel)
+            HomeView2(
+                store: Store(initialState: HomeFeature.State()) {
+                    HomeFeature()
                 }
+            )
+            .tabItem {
+                Image(systemName: "house")
+                Text("Home")
+            }
             SearchView(viewModel: searchViewModel)
                 .tabItem {
                     Image(systemName: "magnifyingglass")

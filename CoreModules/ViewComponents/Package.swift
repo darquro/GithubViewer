@@ -18,7 +18,11 @@ let package = Package(
     dependencies: [
         // Dependencies declare other packages that this package depends on.
         // .package(url: /* package url */, from: "1.0.0"),
-        .package(name: "NukeUI", url: "https://github.com/kean/nukeui", from: "0.7.0")
+        .package(name: "NukeUI", url: "https://github.com/kean/nukeui", from: "0.7.0"),
+        .package(
+            url: "https://github.com/pointfreeco/swift-composable-architecture",
+            from: "1.20.2"
+        ),
     ],
     targets: [
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
@@ -26,7 +30,8 @@ let package = Package(
         .target(
             name: "ViewComponents",
             dependencies: [
-                .product(name: "NukeUI", package: "NukeUI", condition: .when(platforms: [.iOS]))
+                .product(name: "NukeUI", package: "NukeUI", condition: .when(platforms: [.iOS])),
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),
         .testTarget(

@@ -1,9 +1,9 @@
 import Foundation
 
-public struct CardViewEntity: Identifiable {
+public struct CardViewEntity: Identifiable, Equatable {
 
     // MARK: Data
-    public let id: UUID = .init()
+    public let id: UUID
     public let imageURL: URL
     public let title: String
     public let subTitle: String
@@ -16,6 +16,7 @@ public struct CardViewEntity: Identifiable {
     public var isNavigationPushing: Bool = false
 
     public init(
+        id: UUID = .init(),
         imageURL: URL,
         title: String,
         subTitle: String,
@@ -24,6 +25,7 @@ public struct CardViewEntity: Identifiable {
         description: String?,
         url: URL
     ) {
+        self.id = id
         self.imageURL = imageURL
         self.title = title
         self.subTitle = subTitle

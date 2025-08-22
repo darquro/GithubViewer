@@ -20,10 +20,7 @@ let package = Package(
         // .package(url: /* package url */, from: "1.0.0"),
         .package(path: "Home"),
         .package(path: "Search"),
-        .package(
-            url: "https://github.com/pointfreeco/swift-composable-architecture",
-            from: "1.20.2"
-        ),
+
     ],
     targets: [
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
@@ -33,7 +30,6 @@ let package = Package(
             dependencies: [
                 "Home",
                 "Search",
-                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),
         .testTarget(
